@@ -48,8 +48,8 @@ pipeline{
             //junit 'playwright-report/junit/results.xml'
             script{
                 if(params.ALLURE){
-                    archiveArtifacts 'allure-results/**'
-                    unstash 'allure-results'// récuperer le raport
+                    unstash 'allure-results'
+                    archiveArtifacts 'allure-results/*'
                     allure includeProperties:
                      false,
                      jdk: '',
